@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3064 · Fantasy Guide · Treasures</title><meta name="description" content="Gold, jewels, and maps with an X — real finds and legends alike.">
+<style>
+:root{--c:#a16207;--soft:#fefce8}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--soft);color:#1c1917}
+header{background:var(--c);color:#fff;padding:1.2rem}header h1{margin:.2rem 0;font-size:1.5rem}.icon{font-size:2.2rem}
+main{max-width:960px;margin:auto;padding:1rem;display:grid;gap:1rem}section{background:#fff;border-radius:14px;padding:1rem;box-shadow:0 2px 8px #0002}
+button,select,input,textarea{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid #a8a29e}button{background:var(--c);color:#fff;border:0;cursor:pointer;margin:.15rem}
+button.ghost{background:#fff;color:var(--c);border:1px solid var(--c)}button.done{opacity:.45}
+.card{border:1px solid #e7e5e4;border-radius:10px;padding:.7rem;margin:.5rem 0}label{display:block;margin:.4rem 0}
+textarea{width:100%;min-height:90px}footer{text-align:center;padding:1rem;color:#57534e}
+.layout1 section{border-left:6px solid var(--c)}.layout2 section{border-top:6px solid var(--c)}
+.layout3 main{max-width:760px}.layout3 section{border-radius:4px}.layout4 section{border:2px dashed var(--c)}
+.tl{border-left:4px solid var(--c);margin-left:.6rem;padding-left:1rem}.tl div{margin:.6rem 0}
+</style></head><body class="layout4">
+<header><div class="icon">💎</div><h1 id="h1"></h1><p id="tag"></p>
+<label>🌐 <select id="lang"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label></header>
+<main>
+<section><h2 id="toolH"></h2><div id="tool" data-tool="treasures"></div></section>
+<section><h2 id="factsH"></h2><input id="q" type="search" style="width:100%"><div id="facts"></div></section>
+<section><h2 id="quizH"></h2><div id="quiz"></div><button id="check"></button> <strong id="score"></strong><div id="feedback"></div></section>
+<section><h2 id="notesH"></h2><textarea id="notes"></textarea><p id="saveNote"></p></section>
+</main><footer>ARA 3064 · <a href="https://allyxzs.github.io/ara3099/" id="home"></a></footer>
+<script>
+const D={"num": 3064, "role": 4, "theme": "treasures", "kind": "hunt", "content": {"name": {"en": "Treasures", "pt": "Tesouros", "es": "Tesoros"}, "tagline": {"en": "Gold, jewels, and maps with an X — real finds and legends alike.", "pt": "Ouro, joias e mapas com um X — achados reais e lendas.", "es": "Oro, joyas y mapas con una X: hallazgos reales y leyendas."}, "facts": [{"en": "In 1922 Howard Carter found Tutankhamun's nearly intact tomb in Egypt's Valley of the Kings, filled with gold objects including the famous funerary mask.", "pt": "Em 1922, Howard Carter encontrou a tumba quase intacta de Tutancâmon no Vale dos Reis, no Egito, cheia de objetos de ouro, incluindo a famosa máscara funerária.", "es": "En 1922, Howard Carter halló la tumba casi intacta de Tutankamón en el Valle de los Reyes, en Egipto, llena de objetos de oro, incluida la famosa máscara funeraria."}, {"en": "The Sutton Hoo ship burial in England, excavated in 1939, held Anglo-Saxon treasures such as a decorated helmet and gold jewelry from around the 7th century.", "pt": "O enterro em navio de Sutton Hoo, na Inglaterra, escavado em 1939, guardava tesouros anglo-saxões como um capacete decorado e joias de ouro de cerca do século VII.", "es": "El entierro en barco de Sutton Hoo, en Inglaterra, excavado en 1939, guardaba tesoros anglosajones como un casco decorado y joyas de oro de alrededor del siglo VII."}, {"en": "El Dorado, the legendary city or king covered in gold in South America, is a legend: Spanish expeditions searched for it for centuries and never found such a city.", "pt": "El Dorado, a lendária cidade ou rei coberto de ouro na América do Sul, é uma lenda: expedições espanholas o procuraram por séculos e nunca encontraram tal cidade.", "es": "El Dorado, la legendaria ciudad o rey cubierto de oro en Sudamérica, es una leyenda: las expediciones españolas lo buscaron durante siglos y nunca hallaron tal ciudad."}, {"en": "The Staffordshire Hoard, found by a metal detectorist in England in 2009, is the largest hoard of Anglo-Saxon gold and silver metalwork ever discovered.", "pt": "O Tesouro de Staffordshire, encontrado por um detectorista de metais na Inglaterra em 2009, é o maior conjunto de peças de ouro e prata anglo-saxãs já descoberto.", "es": "El Tesoro de Staffordshire, hallado por un detectorista de metales en Inglaterra en 2009, es el mayor conjunto de piezas de oro y plata anglosajonas jamás descubierto."}, {"en": "Pirate treasure maps with an X are mostly fiction, popularized by Robert Louis Stevenson's 1883 novel Treasure Island; real pirates rarely buried chests of gold.", "pt": "Mapas de tesouro de piratas com um X são em sua maioria ficção, popularizados pelo romance A Ilha do Tesouro (1883), de Robert Louis Stevenson; piratas reais raramente enterravam baús de ouro.", "es": "Los mapas del tesoro piratas con una X son en su mayoría ficción, popularizados por la novela La isla del tesoro (1883), de Robert Louis Stevenson; los piratas reales rara vez enterraban cofres de oro."}, {"en": "The Spanish galleon Nuestra Señora de Atocha sank off Florida in 1622; in 1985 Mel Fisher's team found its main cargo of silver, gold, and emeralds.", "pt": "O galeão espanhol Nuestra Señora de Atocha afundou perto da Flórida em 1622; em 1985, a equipe de Mel Fisher encontrou sua carga principal de prata, ouro e esmeraldas.", "es": "El galeón español Nuestra Señora de Atocha se hundió cerca de Florida en 1622; en 1985, el equipo de Mel Fisher halló su cargamento principal de plata, oro y esmeraldas."}], "quiz": [{"q": {"en": "Who found Tutankhamun's tomb in 1922?", "pt": "Quem encontrou a tumba de Tutancâmon em 1922?", "es": "¿Quién halló la tumba de Tutankamón en 1922?"}, "options": [{"en": "Mel Fisher", "pt": "Mel Fisher", "es": "Mel Fisher"}, {"en": "Arthur Evans", "pt": "Arthur Evans", "es": "Arthur Evans"}, {"en": "Howard Carter", "pt": "Howard Carter", "es": "Howard Carter"}], "answer": 2}, {"q": {"en": "El Dorado is best described as…", "pt": "El Dorado é melhor descrito como…", "es": "El Dorado se describe mejor como…"}, "options": [{"en": "A legend never found as a city of gold", "pt": "Uma lenda, nunca encontrada como cidade de ouro", "es": "Una leyenda, nunca hallada como ciudad de oro"}, {"en": "A museum in Madrid", "pt": "Um museu em Madri", "es": "Un museo en Madrid"}, {"en": "A Spanish galleon", "pt": "Um galeão espanhol", "es": "Un galeón español"}], "answer": 0}, {"q": {"en": "Which 1883 novel popularized the treasure map with an X?", "pt": "Qual romance de 1883 popularizou o mapa do tesouro com um X?", "es": "¿Qué novela de 1883 popularizó el mapa del tesoro con una X?"}, "options": [{"en": "The Odyssey", "pt": "A Odisseia", "es": "La Odisea"}, {"en": "Treasure Island", "pt": "A Ilha do Tesouro", "es": "La isla del tesoro"}, {"en": "Don Quixote", "pt": "Dom Quixote", "es": "Don Quijote"}], "answer": 1}], "items": [{"name": {"en": "Tutankhamun's Mask", "pt": "Máscara de Tutancâmon", "es": "Máscara de Tutankamón"}, "detail": {"en": "A gold funerary mask inlaid with colored glass and stones, found in the 1922 tomb discovery.", "pt": "Uma máscara funerária de ouro incrustada com vidro colorido e pedras, encontrada na descoberta da tumba em 1922.", "es": "Una máscara funeraria de oro con incrustaciones de vidrio de colores y piedras, hallada en el descubrimiento de la tumba en 1922."}}, {"name": {"en": "Sutton Hoo Helmet", "pt": "Capacete de Sutton Hoo", "es": "Casco de Sutton Hoo"}, "detail": {"en": "A richly decorated Anglo-Saxon helmet from a ship burial excavated in England in 1939.", "pt": "Um capacete anglo-saxão ricamente decorado, de um enterro em navio escavado na Inglaterra em 1939.", "es": "Un casco anglosajón ricamente decorado, de un entierro en barco excavado en Inglaterra en 1939."}}, {"name": {"en": "Staffordshire Hoard", "pt": "Tesouro de Staffordshire", "es": "Tesoro de Staffordshire"}, "detail": {"en": "Thousands of gold and silver pieces, mostly from weapons, found in an English field in 2009.", "pt": "Milhares de peças de ouro e prata, em sua maioria de armas, encontradas em um campo inglês em 2009.", "es": "Miles de piezas de oro y plata, en su mayoría de armas, halladas en un campo inglés en 2009."}}, {"name": {"en": "Atocha Emeralds", "pt": "Esmeraldas do Atocha", "es": "Esmeraldas del Atocha"}, "detail": {"en": "Colombian emeralds recovered from the 1622 Spanish galleon wreck found off Florida in 1985.", "pt": "Esmeraldas colombianas recuperadas do naufrágio do galeão espanhol de 1622, encontrado perto da Flórida em 1985.", "es": "Esmeraldas colombianas recuperadas del naufragio del galeón español de 1622, hallado cerca de Florida en 1985."}}, {"name": {"en": "El Dorado", "pt": "El Dorado", "es": "El Dorado"}, "detail": {"en": "The legendary golden city or king of South America — a myth that launched real, fruitless expeditions.", "pt": "A lendária cidade ou rei de ouro da América do Sul — um mito que lançou expedições reais e infrutíferas.", "es": "La legendaria ciudad o rey de oro de Sudamérica: un mito que lanzó expediciones reales e infructuosas."}}, {"name": {"en": "Captain's Treasure Map", "pt": "Mapa do Tesouro do Capitão", "es": "Mapa del Tesoro del Capitán"}, "detail": {"en": "A fictional parchment with an X, a compass rose, and riddles — a staple of adventure stories.", "pt": "Um pergaminho fictício com um X, uma rosa dos ventos e enigmas — um clássico das histórias de aventura.", "es": "Un pergamino ficticio con una X, una rosa de los vientos y acertijos: un clásico de las historias de aventuras."}}], "terms": [{"term": {"en": "Hoard", "pt": "Tesouro enterrado (hoard)", "es": "Tesoro enterrado"}, "def": {"en": "A hidden store of valuable objects, often buried for safekeeping in troubled times.", "pt": "Um conjunto oculto de objetos valiosos, muitas vezes enterrado para proteção em tempos difíceis.", "es": "Un conjunto oculto de objetos valiosos, a menudo enterrado para protegerlo en tiempos difíciles."}}, {"term": {"en": "Galleon", "pt": "Galeão", "es": "Galeón"}, "def": {"en": "A large sailing ship used by Spain from the 1500s to carry cargo, including silver, across the oceans.", "pt": "Um grande navio a vela usado pela Espanha a partir do século XVI para transportar cargas, incluindo prata, pelos oceanos.", "es": "Un gran barco de vela usado por España desde el siglo XVI para transportar cargamentos, incluida plata, por los océanos."}}, {"term": {"en": "Relic", "pt": "Relíquia", "es": "Reliquia"}, "def": {"en": "An object kept and treasured because of its age or its link to a person or event.", "pt": "Um objeto guardado e valorizado por sua antiguidade ou ligação com uma pessoa ou evento.", "es": "Un objeto guardado y valorado por su antigüedad o su vínculo con una persona o evento."}}, {"term": {"en": "Doubloon", "pt": "Dobrão", "es": "Doblón"}, "def": {"en": "A Spanish gold coin once used across the Americas and famous in pirate fiction.", "pt": "Uma moeda de ouro espanhola usada antigamente nas Américas e famosa na ficção de piratas.", "es": "Una moneda de oro española usada antiguamente en América y famosa en la ficción pirata."}}]}, "str": {"en": {"facts": "Facts & lore", "search": "Search facts…", "quiz": "Quiz", "score": "Score", "check": "Check answers", "tool": "Creative tool", "notes": "My notes", "fav": "Favorite", "save": "Saved locally in your browser.", "correct": "Correct!", "wrong": "Not quite.", "home": "Catalog hub", "generate": "Generate", "again": "Generate another", "seed": "Seed word (optional)", "name": "Name", "title": "Title", "detail": "Detail", "date": "Date", "add": "Add entry", "records": "My journal", "remove": "Remove", "question": "Ask a fictional question…", "oracleNote": "Fictional oracle for fun and storytelling — not a prediction.", "mapNote": "Imaginary map generated from your seed.", "power": "Power", "wisdom": "Wisdom", "courage": "Courage", "mystery": "Mystery", "sheet": "Character sheet", "elements": "Elements", "copyHint": "Copy your creation into your notes to keep it."}, "pt": {"facts": "Fatos & folclore", "search": "Buscar fatos…", "quiz": "Quiz", "score": "Pontos", "check": "Conferir respostas", "tool": "Ferramenta criativa", "notes": "Minhas notas", "fav": "Favorito", "save": "Salvo localmente no seu navegador.", "correct": "Correto!", "wrong": "Não foi dessa vez.", "home": "Hub catálogo", "generate": "Gerar", "again": "Gerar outro", "seed": "Palavra-semente (opcional)", "name": "Nome", "title": "Título", "detail": "Detalhe", "date": "Data", "add": "Adicionar registro", "records": "Meu diário", "remove": "Remover", "question": "Faça uma pergunta fictícia…", "oracleNote": "Oráculo fictício, para diversão e histórias — não é previsão.", "mapNote": "Mapa imaginário gerado da sua semente.", "power": "Poder", "wisdom": "Sabedoria", "courage": "Coragem", "mystery": "Mistério", "sheet": "Ficha de personagem", "elements": "Elementos", "copyHint": "Copie sua criação para as notas para guardá-la."}, "es": {"facts": "Datos y folclore", "search": "Buscar datos…", "quiz": "Cuestionario", "score": "Puntos", "check": "Revisar respuestas", "tool": "Herramienta creativa", "notes": "Mis notas", "fav": "Favorito", "save": "Guardado localmente en tu navegador.", "correct": "¡Correcto!", "wrong": "No es esa.", "home": "Hub catálogo", "generate": "Generar", "again": "Generar otro", "seed": "Palabra semilla (opcional)", "name": "Nombre", "title": "Título", "detail": "Detalle", "date": "Fecha", "add": "Añadir registro", "records": "Mi diario", "remove": "Quitar", "question": "Haz una pregunta ficticia…", "oracleNote": "Oráculo ficticio, para divertirse e inventar historias: no es una predicción.", "mapNote": "Mapa imaginario generado desde tu semilla.", "power": "Poder", "wisdom": "Sabiduría", "courage": "Valor", "mystery": "Misterio", "sheet": "Ficha de personaje", "elements": "Elementos", "copyHint": "Copia tu creación en tus notas para guardarla."}}, "toolTitle": {"en": "Treasure hunt", "pt": "Caça ao tesouro textual", "es": "Búsqueda del tesoro textual"}, "roleNames": {"en": "Fantasy Guide", "pt": "Guia da Fantasia", "es": "Guía de la Fantasía"}};
+const NS='ara3064:';
+let lang=localStorage.getItem(NS+'lang')||'en';
+const $=id=>document.getElementById(id);
+const S=()=>D.str[lang], C=()=>D.content;
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function elementsHTML(){return '<h3>'+S().elements+'</h3>'+C().items.map(i=>`<div class="card"><strong>${escH(i.name[lang])}</strong><br>${escH(i.detail[lang])}</div>`).join('')+'<h3>'+S().facts+'</h3>'+C().terms.map(t=>`<div class="card"><strong>${escH(t.term[lang])}</strong> — ${escH(t.def[lang])}</div>`).join('')}
+const SYL=['ara','bel','cor','dra','el','fen','gal','hal','ith','jor','kel','lum','mir','nor','or','pel','quel','rin','sel','thor','ul','vel','wyn','yor','zel','an','is','on','ia','ea'];
+function seeded(str){let h=2166136261;for(const c of String(str)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return()=>{h=Math.imul(h^h>>>15,2246822507);h^=h>>>13;return(h>>>0)/4294967296}}
+function makeName(r){const n=2+Math.floor(r()*2);let s='';for(let i=0;i<n;i++)s+=SYL[Math.floor(r()*SYL.length)];return s[0].toUpperCase()+s.slice(1)}
+function pick(r,a){return a[Math.floor(r()*a.length)]}
+function tool(){
+ const el=$('tool'), k=D.kind;
+ if(k==='gen'||k==='story'){
+  el.innerHTML=`<label>${S().seed} <input id="seed"></label><button id="gen">${S().generate}</button><div class="card" id="out"></div><p><small>${S().copyHint}</small></p>${elementsHTML()}`;
+  $('gen').onclick=()=>{const r=seeded(($('seed').value||Math.random())+D.num);const i=pick(r,C().items),t=pick(r,C().terms),f=pick(r,C().facts)[lang];
+   $('out').innerHTML=`<strong>${makeName(r)}</strong> — ${escH(i.name[lang])}<br>${escH(i.detail[lang])}<br><em>${escH(t.term[lang])}: ${escH(t.def[lang])}</em><br>${escH(f)}`};
+ }
+ else if(k==='journal'){
+  el.innerHTML=`<label>${S().date} <input id="d1" type="date"></label><label>${S().title} <input id="t1"></label><label>${S().detail} <input id="t2"></label>
+  <button id="add">${S().add}</button> <button id="gen" class="ghost">${S().generate}</button><div class="card" id="out"></div><h3>${S().records}</h3><ul id="list"></ul>${elementsHTML()}`;
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'journal')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.d||'')}</strong> ${escH(r.t)} — ${escH(r.x)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'journal',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'journal')||'[]');
+   a.unshift({d:$('d1').value,t:$('t1').value,x:$('t2').value});localStorage.setItem(NS+'journal',JSON.stringify(a));$('t1').value=$('t2').value='';draw()};
+  $('gen').onclick=()=>{const r=seeded(Math.random()+D.num);const i=pick(r,C().items);$('out').textContent=i.name[lang]+': '+i.detail[lang]};
+  draw();
+ }
+ else if(k==='sheet'){
+  el.innerHTML=`<label>${S().name} <input id="nm"></label><label>${S().title} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])}</option>`).join('')}</select></label>
+  ${['power','wisdom','courage','mystery'].map(a=>`<label>${S()[a]} <input type="range" id="st-${a}" min="1" max="10" value="5"> <span id="v-${a}">5</span></label>`).join('')}
+  <button id="gen">${S().generate}</button><div class="card" id="out"></div><p><small>${S().copyHint}</small></p>${elementsHTML()}`;
+  ['power','wisdom','courage','mystery'].forEach(a=>$('st-'+a).oninput=e=>$('v-'+a).textContent=e.target.value);
+  $('gen').onclick=()=>{const i=C().items[$('sel').value];const r=seeded(($('nm').value||'x')+D.num);
+   const stats=['power','wisdom','courage','mystery'].map(a=>S()[a]+' '+'★'.repeat(+$('st-'+a).value)).join(' · ');
+   $('out').innerHTML=`<strong>${escH($('nm').value||makeName(r))}</strong> — ${escH(i.name[lang])}<br>${escH(i.detail[lang])}<br>${stats}`};
+ }
+ else if(k==='map'){
+  el.innerHTML=`<label>${S().seed} <input id="seed"></label><button id="gen">${S().generate}</button><p><small>${S().mapNote}</small></p><div id="map"></div><div class="card" id="out"></div>${elementsHTML()}`;
+  const draw=()=>{const r=seeded(($('seed').value||'ara')+D.num);const cells=[];
+   const glyphs=['·','·','🌲','⛰️','🌊','🏰','✨','🌀','💎','🌙'];
+   for(let y=0;y<10;y++){let row='';for(let x=0;x<16;x++)row+=pick(r,glyphs)+' ';cells.push(row)}
+   $('map').innerHTML=`<pre style="font-size:1.15rem;line-height:1.5;overflow-x:auto;background:#111827;color:#e5e7eb;padding:1rem;border-radius:12px">${cells.join(String.fromCharCode(10))}</pre>`;
+   const i=pick(r,C().items);$('out').innerHTML=`<strong>${makeName(r)}</strong> — ${escH(i.name[lang])}<br>${escH(i.detail[lang])}`};
+  $('gen').onclick=draw;draw();
+ }
+ else if(k==='oracle'){
+  el.innerHTML=`<label>${S().question} <input id="q1" style="width:100%"></label><button id="gen">${S().generate}</button>
+  <div class="card" id="out"></div><p><small>${S().oracleNote}</small></p>${elementsHTML()}`;
+  $('gen').onclick=()=>{const r=seeded(($('q1').value||Math.random())+D.num+Date.now()%7);const i=pick(r,C().items),t=pick(r,C().terms);
+   $('out').innerHTML=`🔮 <strong>${escH(i.name[lang])}</strong><br>${escH(i.detail[lang])}<br><em>${escH(t.term[lang])}: ${escH(t.def[lang])}</em>`};
+ }
+ else if(k==='maze'){
+  el.innerHTML=`<button id="gen">${S().again}</button><div id="maze" style="font-size:1.3rem;line-height:1.35;margin-top:.6rem"></div><p id="msg"></p>${elementsHTML()}`;
+  let grid=[],px=1,py=1;
+  const draw=()=>{$('maze').innerHTML=grid.map((row,y)=>row.map((c,x)=>(x===px&&y===py)?'🧙':c).join('')).join('<br>')};
+  const build=()=>{const W=15,H=11;grid=Array.from({length:H},()=>Array(W).fill('⬛'));
+   const r=seeded(Math.random()+D.num);const stack=[[1,1]];grid[1][1]='⬜';
+   while(stack.length){const [x,y]=stack[stack.length-1];const dirs=[[2,0],[-2,0],[0,2],[0,-2]].filter(([dx,dy])=>x+dx>0&&x+dx<W-1&&y+dy>0&&y+dy<H-1&&grid[y+dy][x+dx]==='⬛');
+    if(!dirs.length){stack.pop();continue}const [dx,dy]=pick(r,dirs);grid[y+dy/2][x+dx/2]='⬜';grid[y+dy][x+dx]='⬜';stack.push([x+dx,y+dy])}
+   grid[H-2][W-2]='💎';px=1;py=1;$('msg').textContent='';draw()};
+  $('gen').onclick=build;build();
+  el.tabIndex=0;el.onkeydown=e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!d)return;e.preventDefault();
+   const nx=px+d[0],ny=py+d[1];if(grid[ny]&&grid[ny][nx]!=='⬛'){px=nx;py=ny;draw();if(grid[py][px]==='💎')$('msg').textContent='💎 '+S().correct}};
+ }
+ else if(k==='hunt'){
+  el.innerHTML=`<button id="gen">${S().generate}</button><div class="card" id="out"></div><div id="opts"></div><p id="msg"></p>${elementsHTML()}`;
+  let target=0,step=0;
+  const start=()=>{step=0;const r=seeded(Math.random()+D.num);target=Math.floor(r()*C().items.length);next()};
+  const next=()=>{const i=C().items[target];$('out').textContent=(step+1)+'/3 — '+i.detail[lang];
+   $('opts').innerHTML=C().items.map((it,x)=>`<button data-x="${x}" class="ghost">${escH(it.name[lang])}</button>`).join('');
+   $('opts').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.x===target){step++;$('msg').textContent=S().correct;
+     if(step>=3){$('out').textContent='💎 '+S().correct;$('opts').innerHTML=''}else{target=(target+1+Math.floor(Math.random()*5))%C().items.length;next()}}
+    else $('msg').textContent=S().wrong})};
+  $('gen').onclick=start;start();
+ }
+}
+function render(){
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;$('lang').value=lang;
+ $('h1').textContent=`ARA ${D.num} · ${D.roleNames[lang]} · ${C().name[lang]}`;$('tag').textContent=C().tagline[lang];
+ $('toolH').textContent=S().tool+': '+D.toolTitle[lang];$('factsH').textContent=S().facts;$('q').placeholder=S().search;
+ $('quizH').textContent=S().quiz;$('check').textContent=S().check;$('notesH').textContent=S().notes;$('saveNote').textContent=S().save;$('home').textContent=S().home;
+ const favs=JSON.parse(localStorage.getItem(NS+'favs')||'[]');
+ const drawFacts=()=>{const q=$('q').value.toLowerCase();$('facts').innerHTML=C().facts.map((f,i)=>({f,i})).filter(x=>x.f[lang].toLowerCase().includes(q)).map(x=>`<div class="card">${escH(x.f[lang])} <button data-fav="${x.i}">${favs.includes(x.i)?'★':'☆'} ${S().fav}</button></div>`).join('');
+  $('facts').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;const a=JSON.parse(localStorage.getItem(NS+'favs')||'[]');const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);localStorage.setItem(NS+'favs',JSON.stringify(a));render()})};
+ $('q').oninput=drawFacts;drawFacts();
+ $('quiz').innerHTML=C().quiz.map((qq,i)=>`<div class="card"><p>${escH(qq.q[lang])}</p>${qq.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${escH(o[lang])}</label>`).join('')}</div>`).join('');
+ $('score').textContent=S().score+': '+(localStorage.getItem(NS+'score')||'0');
+ tool();
+}
+$('check').onclick=()=>{let sc=0;const fb=C().quiz.map((qq,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);const ok=sel&&+sel.value===qq.answer;if(ok)sc++;return (i+1)+'. '+(ok?S().correct:S().wrong)});localStorage.setItem(NS+'score',sc);$('score').textContent=S().score+': '+sc+'/3';$('feedback').innerHTML=fb.join('<br>')};
+$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem(NS+'lang',lang);render()};
+$('notes').value=localStorage.getItem(NS+'notes')||'';$('notes').oninput=e=>localStorage.setItem(NS+'notes',e.target.value);
+render();
+</script></body></html>
