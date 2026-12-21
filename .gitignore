@@ -1,0 +1,28 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node (tests only; the agent page has no dependencies)
+node_modules/
+npm-debug.log*
+
+# Local previews and exports
+*.local.html
+dist/
+coverage/
+
+
+
+
+
+
+
+
+
+
+
+
